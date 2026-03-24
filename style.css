@@ -1,0 +1,167 @@
+/*Global Styles*/
+
+ * {
+   box-sizing: border-box;
+   margin: 0;
+   padding: 0;
+ }
+
+ html {
+   scroll-padding-top: 200px;
+   scroll-behavior: smooth;
+ }
+
+ body {
+   font-family: Arial, Helvetica, sans-serif;
+   line-height: 1.6;
+   background-color: #e0f2fe; /* ฟ้าอ่อนมาก */
+   background-image: url("https://wmo.int/sites/default/files/2025-02/Snow%20Feature%20Image.jpg");
+   background-repeat: no-repeat;
+   background-size: cover;
+   background-attachment: fixed;
+ }
+
+ /*Component Styles*/
+
+ .container {
+   max-width: 1200px;
+   margin: 200px auto 40px;
+   padding: 20px;
+ }
+
+ .badge {
+   background-color: #1e40af; /* น้ำเงินเข้ม */
+   color: white;
+   padding: 3px 8px;
+   border-radius: 20px;
+   font-size: 16px;
+   font-weight: bold;
+   vertical-align: middle;
+ }
+
+ code {
+   background-color: #d1d5db;
+   padding: 2px 4px;
+   border-radius: 4px;
+ }
+
+ pre {
+   background: #f8fafc;
+   padding: 10px;
+   overflow-x: auto;
+   border-left: #3b82f6 4px solid; /* เส้นคั่นสีฟ้า */
+ }
+
+ .card {
+   background-color: #ffffff; /* เปลี่ยนเป็นขาวบริสุทธิ์เพื่อให้ตัดกับพื้นหลัง */
+   margin-bottom: 25px;
+   padding: 25px;
+   border-radius: 10px;
+   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+ }
+
+ /* ปรับสีขอบด้านบนของ Module ต่างๆ เป็นไล่เฉดสีฟ้า-น้ำเงิน */
+ .card.module-1 { border-top: 4px solid #bae6fd; } /* ฟ้าอ่อนสุด */
+ .card.module-2 { border-top: 4px solid #7dd3fc; }
+ .card.module-3 { border-top: 4px solid #38bdf8; }
+ .card.module-4 { border-top: 4px solid #0ea5e9; }
+ .card.module-5 { border-top: 4px solid #0284c7; }
+ .card.module-6 { border-top: 4px solid #0369a1; }
+ .card.module-7 { border-top: 4px solid #075985; }
+ .card.module-8 { border-top: 4px solid #1e3a8a; } /* น้ำเงินเข้มสุด */
+
+ .note {
+   margin-top: 16px;
+   padding: 12px 16px;
+   background: rgba(59, 130, 246, 0.1); /* พื้นหลังฟ้าใส */
+   border-left: 4px solid #3b82f6;
+   border-radius: 8px;
+   color: #1e40af;
+   font-size: 14px;
+ }
+
+ .note::before {
+   content: "ℹ️"; /* เปลี่ยนจากหลอดไฟเป็นไอคอนข้อมูล */
+ }
+
+ /*Group1 Styles*/
+ .header {
+   background-color: rgba(30, 58, 138, 0.9); /* น้ำเงินเข้มแบบโปร่งแสง */
+   box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+   padding: 20px;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   position: fixed;
+   top: 0;
+   width: 100%;
+   z-index: 1000;
+ }
+
+ .btn-text-link {
+   list-style: none;
+   margin-top: 20px;
+   display: flex;
+   gap: 20px;
+ }
+
+ .btn-text-link li {
+   margin: 15px 0;
+   transition: transform 0.5s ease;
+ }
+
+ .btn-text-link li:hover {
+   transform: translateY(-10px);
+ }
+
+ .btn-text-link a {
+   background: linear-gradient(135deg, #60a5fa, #1e40af); /* ไล่เฉดฟ้าไปน้ำเงิน */
+   box-shadow: 0 4px 15px rgba(30, 64, 175, 0.4);
+   padding: 13px 20px;
+   border-radius: 50px; /* ปรับจาก 50% เป็น 50px เพื่อให้เป็นทรงแคปซูลที่ดูทันสมัย */
+   text-decoration: none;
+   color: white;
+   font-weight: bold;
+   font-size: 1.1rem;
+ }
+
+ .btn-text-link a:hover {
+   background: linear-gradient(135deg, #1e40af, #1e3a8a);
+ }
+
+ /*Group10 Styles - ปุ่มย้อนกลับ */
+ .back-link {
+  display: inline-block;
+  margin-top: 15px;
+  text-decoration:none;
+  color: #ffffff;
+  font-weight:bold;
+  background-color: #3b82f6; 
+  padding: 10px 25px;
+  border-radius: 8px;
+  text-align: center;
+  transition: background 0.3s;
+ }
+
+  .back-link:hover {
+    background-color: #1e40af;
+    color: #ffffff;
+  }
+
+ /* ส่วนอื่นๆ คงเดิม (Image settings) */
+ .image-small { width: 100px; height: auto; }
+ .position { display: flex; border: 2px dashed #cbd5e1; margin: 20px 0; }
+ .position.left { justify-content: flex-start; }
+ .position.center { justify-content: center; }
+ .position.right { justify-content: flex-end; }
+ .img-fixed { width: 260px; height: 60px; object-fit: cover; margin: 15px 0; border: 2px solid #1e3a8a; }
+ .obj-fit-image { width: 100%; max-width: 800px; height: 200px; border: 1px solid #1e3a8a; }
+ .obj-fit-image.contain { object-fit: contain; }
+ .obj-fit-image.fill { object-fit: fill; }
+ .obj-fit-image.cover { object-fit: cover; }
+ .YT-img img { transition: 0.3s ease; width: 200px; height: auto; margin: 15px 0; border-radius: 20px; }
+ .YT-img img:hover { transform: scale(1.05); }
+ .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 15px; }
+ .gallery img { height: 120px; width: 100%; object-fit: cover; }
+ img { max-width: 100%; height: auto; margin-top: 15px; }
+ figure { margin-top: 20px; text-align: center; }
